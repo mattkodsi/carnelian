@@ -108,10 +108,13 @@ for(const action of ['gcal_academic_toggle','gcal_deadlines_toggle','gcal_discon
   const response=await handler(new Request('https://example.test',{method:'POST',body:JSON.stringify({action,enabled:false,token:'session'})}));
   assert.equal(forgot,false);assert.equal(response.status,500);
 });
-test('a failed undergrad course mapped to Baker still lowers graduate GPA',()=>{
-  const failed={id:1,code:'TEST 6000',credits:3,grade:'F',status:'completed',counts_gpa:true,term_id:1};
+test('an undergrad-term grade never enters the Baker GPA, even when the course carries to Baker; a Baker-term F does',()=>{
+  const carried={id:1,code:'TEST 6000',credits:3,grade:'F',status:'completed',counts_gpa:true,term_id:1,counts_toward:'both'};
+  const failed={id:2,code:'TEST 6000',credits:3,grade:'F',status:'completed',counts_gpa:true,term_id:2};
   const req={id:'r',program_id:'baker-mps',spec:{need:{type:'courses',n:1},match:{codes:['TEST 6000']}}};
-  const c=run(slice('const today=','// progress is CREDIT-WEIGHTED'),{DB:{terms:[{id:1,career:'undergrad'}],enrollments:[failed],requirements:[req],satisfactions:[]},num:Number,GRADE_POINTS:{F:0},BAKER_VIEW:'standard'});
+  const c=run(slice('const today=','// progress is CREDIT-WEIGHTED'),{DB:{terms:[{id:1,career:'undergrad'},{id:2,career:'grad'}],enrollments:[carried],requirements:[req],satisfactions:[]},num:Number,GRADE_POINTS:{F:0},BAKER_VIEW:'standard'});
+  assert.equal(c.gpa('grad').credits,0);assert.equal(c.gpa('grad').gpa,null);assert.equal(c.gpa('undergrad').credits,3);
+  c.DB.enrollments.push(failed);
   assert.equal(c.gpa('grad').credits,3);assert.equal(c.gpa('grad').gpa,0);assert.equal(c.reqProgress(req).done,0);assert.equal(c.reqProgress(req).fut,0);
 });
 test('queued edits still sync after the current request fails',async()=>{

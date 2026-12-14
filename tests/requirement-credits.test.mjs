@@ -72,7 +72,7 @@ test('within a term, courses go done, then underway, then planned',async()=>{
 
 // A&S "Additional credits": the real number past the target, measured so non-A&S credits never fill the A&S floor.
 const additional=async(asCr,otherCr,extra=[])=>{
- const app=await bootApp({terms:[{id:'ug',name:'Undergrad',career:'undergrad',starts_on:'2023-08-21',ends_on:'2024-05-18',sort:1},{id:'now',name:'Now',career:'grad',starts_on:'2020-01-01',ends_on:'2099-12-31',sort:2}],enrollments:[
+ const app=await bootApp({terms:[{id:'ug',name:'Undergrad',career:'undergrad',starts_on:'2023-08-21',ends_on:'2024-05-18',sort:1},{id:'now',name:'Now',career:'undergrad',starts_on:'2020-01-01',ends_on:'2099-12-31',sort:2}],enrollments:[
   {id:1,code:'ASX 1000',credits:asCr,term_id:'ug',status:'completed',grade:'A',in_as:true},
   {id:2,code:'OTH 1000',credits:otherCr,term_id:'ug',status:'completed',grade:'A',in_as:false},...extra]});
  try{
@@ -90,7 +90,7 @@ test('Additional credits shows the real total, not 20 of 20',async()=>{
 });
 
 test('non-A&S credits are not used up filling the A&S floor',async()=>{
- const r=await additional(98,24.5,[{id:3,code:'ASX 2000',credits:2,term_id:'now',status:'in_progress',in_as:true,counts_toward:'undergrad'}]);
+ const r=await additional(98,24.5,[{id:3,code:'ASX 2000',credits:2,term_id:'now',status:'in_progress',in_as:true}]);
  assert.deepEqual([r.done,r.cur,r.shown],[24.5,0,'24.5/20']);
 });
 

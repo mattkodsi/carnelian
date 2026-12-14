@@ -11,6 +11,7 @@ Live: **https://mattkodsi.github.io/carnelian/**
 - **Requirements** — auto-allocates your courses to major / minor / distribution / grad buckets. Four rule types (specific course, choose-from-pool, attribute match, credit total), with **pins** for the ambiguous cases and **adjustments** for petitions/waivers/credit transfers.
 - **Planner** — courses by term; flags a course placed in a term it isn't offered.
 - **Transcript** — grades → GPA, scoped per career (S/SX excluded).
+- **Plus 1 Pathway** — a grade counts only in the GPA of its own term's career. An undergrad-term course can still reach Baker as double counted (credits for both degrees, 12 allowed), extra (credits for Baker only, beyond the BA), or a waiver (no credits move). Set per course under "Use for Baker".
 - **Wishlist** — saved courses tagged to the bucket they'd fill.
 - **Time-aware** — terms carry start/end dates, so status advances (planned → in progress → completed) and the app knows the current term.
 
